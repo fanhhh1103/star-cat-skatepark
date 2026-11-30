@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STAR-CAT SKATEPARK · 星猫云端滑板乐园</title>
+  <script type="module" crossorigin src="./assets/index-BO_88Kae.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FTJzEt5X.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <canvas id="speed-lines"></canvas>
+
+  <!-- Clean Minimal Skatepark HUD (H to hide) -->
+  <div id="skate-hud" class="hud-layer">
+    <div class="top-left-brand">
+      <span class="brand-badge">✦ STAR-CAT SKATEPARK</span>
+      <span class="brand-sub">SKYLINE RUN</span>
+    </div>
+
+    <div class="top-right-controls">
+      <button id="btn-demo" class="pill-btn accent" title="27s 一镜到底自动大片演示 (P)">▶ 27s 大片 (P)</button>
+      <button id="btn-cam" class="pill-btn" title="切换机位：追尾 / 低机位鱼眼 / 宽银幕 (C)">🎥 机位 (C)</button>
+      <button id="btn-globe" class="pill-btn" title="一镜到底切星辰星球视图 (G)">🪐 星辰星球 (G)</button>
+      <button id="btn-audio" class="icon-btn" title="开关 Funk 电台与滑板音效 (M)">🔊</button>
+      <button id="btn-hide" class="icon-btn" title="纯净录屏隐藏 UI (H)">👁</button>
+    </div>
+
+    <!-- Clean Arcade Trick Banner -->
+    <div id="trick-banner" class="trick-banner hidden">
+      <div id="trick-title" class="trick-title">50-50 RAIL GRIND!</div>
+      <div id="trick-sub" class="trick-sub">HIGH LINE · +1,500 PTS</div>
+    </div>
+
+    <!-- Subtle Compact Trick Chain Feed (auto-hides when idle) -->
+    <div id="trick-feed" class="trick-feed"></div>
+
+    <!-- Bottom Left Clean Arcade Metrics -->
+    <div class="bottom-left-stats">
+      <div class="stat-card score-card">
+        <div class="stat-label">SCORE</div>
+        <div id="hud-score" class="stat-value">0</div>
+      </div>
+      <div class="stat-card star-card">
+        <div class="stat-label">STARS</div>
+        <div id="hud-stars" class="stat-value">0/18</div>
+      </div>
+      <div id="hud-combo-card" class="stat-card combo-card">
+        <div class="stat-label-row">
+          <span class="stat-label">COMBO</span>
+          <span id="hud-manual-tag" class="manual-mini-tag hidden">MANUAL</span>
+        </div>
+        <div id="hud-combo" class="stat-value">x1</div>
+        <div class="combo-bar-track">
+          <div id="combo-bar-fill" class="combo-bar-fill"></div>
+        </div>
+      </div>
+      <div class="stat-card speed-card">
+        <div class="stat-label">SPEED</div>
+        <div id="hud-speed" class="stat-value">0 KM/H</div>
+      </div>
+    </div>
+
+    <div class="bottom-right-keys">
+      <span class="key-pill"><kbd>SHIFT</kbd> 加速 · <kbd>E</kbd> 翘头 · <kbd>C</kbd> 机位 · <kbd>G</kbd> 星球 · <kbd>P</kbd> 大片 · <kbd>H</kbd> 隐UI</span>
+    </div>
+  </div>
+
+  <!-- Clean, Meme-Free Star-Cat World Run Summary & Planet Showcase Overlay -->
+  <div id="dashboard-overlay" class="dashboard-overlay">
+    <div class="mag-header">
+      <div class="mag-title-group">
+        <span class="mag-vol-tag">✦ STAR-CAT WORLD</span>
+        <span class="mag-main-title">SKYLINE RUN SUMMARY</span>
+      </div>
+      <button id="btn-dash-close" class="mag-close-btn" title="返回滑板乐园">✕</button>
+    </div>
+
+    <div class="mag-grid">
+      <!-- Left Clean Run Stats Card -->
+      <div class="mag-col">
+        <div class="comic-panel yellow-panel">
+          <div class="panel-kicker">★ TOTAL STYLE SCORE</div>
+          <div id="sum-score" class="comic-big-num">0</div>
+          <div class="panel-sub">STAR-CAT SKYLINE SKATEPARK</div>
+        </div>
+
+        <div class="comic-panel-row">
+          <div class="comic-panel lilac-panel">
+            <div class="mini-tag">GOLDEN STARS</div>
+            <div id="sum-stars" class="mini-big">0 / 18</div>
+            <div class="mini-note">云端收集星辰</div>
+          </div>
+          <div class="comic-panel mint-panel">
+            <div class="mini-tag">MAX COMBO</div>
+            <div id="sum-combo" class="mini-big">x1</div>
+            <div class="mini-note">最高连招倍率</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Transparent Window for Live 3D Star-Cat Planet -->
+      <div class="mag-center">
+        <div></div>
+        <div class="mag-center-bottom">
+          <div class="planet-drag-hint">↔ 拖动旋转星球</div>
+          <button id="btn-play-park" class="play-park-btn">
+            <span class="play-star">▶</span>
+            <span>SKATE AGAIN · 返回滑板天台</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Clean Telemetry & Tech Card -->
+      <div class="mag-col">
+        <div class="comic-panel-row">
+          <div class="comic-panel coral-panel">
+            <div class="mini-tag">TOP SPEED</div>
+            <div id="sum-speed" class="mini-big">0 KM/H</div>
+            <div class="mini-note">本局极速</div>
+          </div>
+          <div class="comic-panel cream-panel">
+            <div class="mini-tag">RAILS GROUND</div>
+            <div id="sum-rails" class="mini-big">0</div>
+            <div class="mini-note">磨杆完成数</div>
+          </div>
+        </div>
+
+        <div class="comic-panel peach-panel">
+          <div class="panel-kicker">✦ BUILT WITH</div>
+          <div class="recipe-pills">
+            <span class="rcp p1">Three.js Cel-Shading</span>
+            <span class="rcp p2">Selective Bloom</span>
+            <span class="rcp p3">Tripo H3.5 + Blender</span>
+            <span class="rcp p1">WebAudio Funk</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="creator-watermark">🐳 @赛博画师阿凡 · STAR-CAT SKATEPARK</div>
+
+</body>
+</html>
