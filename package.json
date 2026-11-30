@@ -1,0 +1,17 @@
+{
+  "name": "ai-skate-park-b06",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5176 --host",
+    "build": "vite build",
+    "preview": "vite preview --port 4176 --host"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
